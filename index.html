@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>高橋 実来 - Miku Takahashi</title>
+    <style>
+        /* 全体の基本設定（ダークテーマ） */
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #050505;
+            color: #ffffff;
+            font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+            line-height: 1.6;
+        }
+        a { text-decoration: none; color: inherit; }
+        
+        /* コンテナ設定 */
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* ヘッダー部分 */
+        .hero {
+            text-align: center;
+            padding: 100px 0;
+        }
+        .hero h1 {
+            font-size: 3rem;
+            color: #00d2ff; /* シアン系のアクセントカラー */
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+        .hero h2 {
+            font-size: 2.5rem;
+            color: #8a2be2; /* パープル系のアクセントカラー */
+            margin-top: 0;
+            margin-bottom: 40px;
+        }
+        .hero p {
+            font-size: 1.1rem;
+            color: #cccccc;
+            line-height: 2;
+        }
+
+        /* セクション見出し */
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-top: 80px;
+            margin-bottom: 40px;
+        }
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background-color: #8a2be2;
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        /* 私について・ポリシー */
+        .about-text {
+            font-size: 1.1rem;
+            color: #dddddd;
+            text-align: justify;
+            margin-bottom: 30px;
+        }
+        .policy-box {
+            background-color: #111111;
+            border-left: 4px solid #00d2ff;
+            padding: 20px;
+            border-radius: 4px;
+        }
+        .policy-box strong {
+            color: #00d2ff;
+        }
+
+        /* タイムライン（過去と未来について） */
+        .timeline {
+            position: relative;
+            margin: 40px 0;
+            padding-left: 30px;
+            border-left: 2px solid #333;
+        }
+        .timeline-item {
+            margin-bottom: 40px;
+            position: relative;
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -39px;
+            top: 0;
+            width: 12px;
+            height: 12px;
+            border: 2px solid #8a2be2;
+            border-radius: 50%;
+            background-color: #050505;
+        }
+        .timeline-date {
+            color: #00d2ff;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        .timeline-title {
+            font-size: 1.5rem;
+            color: #e0b0ff;
+            margin: 0 0 10px 0;
+        }
+        .timeline-content {
+            background-color: #111111;
+            padding: 20px;
+            border-radius: 8px;
+        }
+        .timeline-content ul {
+            padding-left: 20px;
+            color: #cccccc;
+        }
+        .timeline-content li {
+            margin-bottom: 8px;
+        }
+        .highlight-job {
+            color: #ffffff;
+            font-weight: bold;
+            border-bottom: 1px solid #00d2ff;
+            padding-bottom: 2px;
+        }
+
+        /* スキルセット */
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+        }
+        .skill-tag {
+            background-color: #1a1a1a;
+            border: 1px solid #333;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            color: #dddddd;
+        }
+
+        /* インタラクティブ機能（Firebase用プレースホルダー） */
+        .interactive-section {
+            background-color: #111111;
+            padding: 30px;
+            border-radius: 8px;
+            margin-top: 60px;
+            text-align: center;
+        }
+        .interactive-section input[type="text"] {
+            width: 70%;
+            padding: 10px;
+            border-radius: 4px;
+            border: 1px solid #333;
+            background-color: #222;
+            color: #fff;
+        }
+        .interactive-section button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            background-color: #00d2ff;
+            color: #000;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .comments-list {
+            margin-top: 20px;
+            text-align: left;
+            max-height: 200px;
+            overflow-y: auto;
+            color: #ccc;
+        }
+
+        /* フッター */
+        footer {
+            text-align: center;
+            padding: 60px 0 40px;
+            color: #888;
+        }
+        .contact-btn {
+            display: inline-block;
+            background: linear-gradient(45deg, #8a2be2, #00d2ff);
+            color: white;
+            padding: 15px 40px;
+            border-radius: 30px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin: 20px 0;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- ヘッダー -->
+    <div class="hero">
+        <h1>高橋 実来</h1>
+        <h2>- Miku Takahashi -</h2>
+        <p>「知識」は時に自身と周囲を守る防具に、また時に凶器となる。<br>
+        国のセキュリティ教育を受けた者として責任を持ち<br>
+        正しい情報を効果的に発信することで、人々を守る真の「情報人材」を目指す。</p>
+    </div>
+
+    <!-- 私について -->
+    <h3 class="section-title">私について</h3>
+    <p class="about-text">
+        東日本大震災の体験を原点に、幼い頃から防災や減災、そして物事の仕組みを探求することに情熱を注いできました。ドライバーを手に機械を分解し、コードを書いて世界を構築する。その根底にあるのは、常に「なぜ」「どうして」と問い続け、自身の知識で人々の生活を平和に、そして豊かにしたいという強い想いです。
+    </p>
+    <div class="policy-box">
+        <strong>ポリシー:</strong> 「知識と技術を用いて人々の生活を平和にそして豊かにする」<br>
+        この信念を活動の基礎に組み込み、社会が直面する課題に挑戦し続けています。
+    </div>
+
+    <!-- 過去と未来について -->
+    <h3 class="section-title">過去と未来について</h3>
+    <div class="timeline">
+        
+        <!-- 最新の経歴（アップデート箇所） -->
+        <div class="timeline-item">
+            <div class="timeline-date">2024 - Now</div>
+            <h4 class="timeline-title">新たな挑戦と学び、そしてエンジニアとして</h4>
+            <div class="timeline-content">
+                <p>大学進学後も歩みを止めず、理論と実践を往還する日々。</p>
+                <ul>
+                    <li>筑波大学 情報学群 入学</li>
+                    <li>山口大学 非常勤職員 (AKATSUKIプロジェクト)</li>
+                    <li>Starbucks Coffee バリスタ</li>
+                    <li><span class="highlight-job">GMOペパボ株式会社 エンジニア</span><br>
+                    国内最大級のハンドメイドマーケットアプリ「minne（ミンネ）」のAndroid版開発を担当。96万件以上の作家・ブランド、1800万点以上の作品が集まるプラットフォームで、作り手と買い手を繋ぐ、より使いやすく魅力的なアプリ体験の構築に貢献しています。</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 過去の経歴 -->
+        <div class="timeline-item">
+            <div class="timeline-date">2023</div>
+            <h4 class="timeline-title">教育者としての一歩</h4>
+            <div class="timeline-content">
+                <ul>
+                    <li>SecHack365 修了 & 非常勤講師（UI/UXや表現技法に関する講義を担当）</li>
+                    <li>台湾国家実験研究院CTF 入賞</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-date">2022</div>
+            <h4 class="timeline-title">異能の開花と発信</h4>
+            <div class="timeline-content">
+                <ul>
+                    <li>SecHack365 受講生合格認定</li>
+                    <li>総務省 異能Vationアワード ノミネート</li>
+                    <li>静岡県児童生徒研究発表会 受賞</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-date">2021</div>
+            <h4 class="timeline-title">技術と社会実装へ</h4>
+            <div class="timeline-content">
+                <ul>
+                    <li>SSH指定中高一貫校に入学 (科学部物理班化学部門研究統括リーダー)</li>
+                    <li>(株)GIRON アプリケーションエンジニア</li>
+                    <li>静岡県ジュニアプログラミングコンテスト 優秀賞</li>
+                    <li>SIerロボットアイデア甲子園 全国大会優秀賞</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- スキルセット -->
+    <h3 class="section-title">スキルセット</h3>
+    <div class="skills">
+        <span class="skill-tag">Android開発 (Kotlin/Java)</span>
+        <span class="skill-tag">Python</span>
+        <span class="skill-tag">PHP</span>
+        <span class="skill-tag">JavaScript</span>
+        <span class="skill-tag">AWS</span>
+        <span class="skill-tag">Firebase</span>
+        <span class="skill-tag">Docker</span>
+        <span class="skill-tag">UI/UXデザイン (Figma)</span>
+        <span class="skill-tag">プロジェクト管理</span>
+        <span class="skill-tag">防災士</span>
+        <span class="skill-tag">総務省・NICT指定サイバーセキュリティイノベーター</span>
+    </div>
+
+    <!-- Firebase連携エリア（アクセス数＆コメント） -->
+    <div class="interactive-section">
+        <h4>ページアクセス数: <span id="page-views-count">読み込み中...</span></h4>
+        <p>応援コメントを残していってください！</p>
+        <input type="text" id="comment-input" placeholder="コメントを入力してください">
+        <button onclick="submitComment()">送信</button>
+        <div class="comments-list" id="comments-display">
+            <!-- コメントがここに追加されます -->
+            <p>※現在データベース接続準備中です。</p>
+        </div>
+    </div>
+
+    <!-- フッター -->
+    <footer>
+        <p>誰もが正しい情報にアクセス、安全な社会の実現を目指して。</p>
+        <button class="contact-btn">CONTACT</button>
+        <p>&copy; 2026 Miku Takahashi. All Rights Reserved.</p>
+    </footer>
+</div>
+
+<!-- 
+=========================================================
+【開発者向け】Firebase連携用スクリプト（現在はコメントアウト）
+=========================================================
+以下のコメントアウトを外し、ご自身のFirebaseプロジェクトの
+設定値（firebaseConfig）を入力するだけで、アクセス数の追跡と
+コメント機能が有効になります。
+=========================================================
+-->
+<script type="module">
+    /*
+    // Firebase SDKのインポート
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
+    import { getFirestore, collection, addDoc, onSnapshot, doc, updateDoc, increment, getDoc } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
+
+    // TODO: ここにFirebaseコンソールから取得したAPIキー等の設定を貼り付けてください
+    const firebaseConfig = {
+        apiKey: "YOUR_API_KEY",
+        authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+        projectId: "YOUR_PROJECT_ID",
+        storageBucket: "YOUR_PROJECT_ID.appspot.com",
+        messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
+        appId: "YOUR_APP_ID"
+    };
+
+    // Firebaseの初期化
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    // --- アクセス数のカウントアップと表示 ---
+    const viewsRef = doc(db, "site_stats", "page_views");
+    
+    async function recordPageView() {
+        try {
+            // アクセス数を1増やす
+            await updateDoc(viewsRef, { count: increment(1) });
+            // 最新のアクセス数を取得して表示
+            const docSnap = await getDoc(viewsRef);
+            if (docSnap.exists()) {
+                document.getElementById('page-views-count').innerText = docSnap.data().count + " views";
+            }
+        } catch (e) {
+            console.error("アクセス数の更新に失敗しました: ", e);
+        }
+    }
+    recordPageView();
+
+    // --- コメント機能 ---
+    const commentsRef = collection(db, "comments");
+
+    // コメント送信処理（グローバルから呼べるようにwindowオブジェクトに登録）
+    window.submitComment = async () => {
+        const input = document.getElementById('comment-input');
+        const text = input.value.trim();
+        if (text === "") return;
+
+        try {
+            await addDoc(commentsRef, {
+                text: text,
+                timestamp: new Date()
+            });
+            input.value = ""; // 入力欄をクリア
+        } catch (e) {
+            console.error("コメントの送信に失敗しました: ", e);
+        }
+    };
+
+    // コメントのリアルタイム表示
+    onSnapshot(commentsRef, (snapshot) => {
+        const displayArea = document.getElementById('comments-display');
+        displayArea.innerHTML = ""; // 一旦クリア
+        
+        // 簡易的に新しい順に表示するための配列化とソート
+        let commentsArray =
